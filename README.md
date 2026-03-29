@@ -59,29 +59,34 @@ http://127.0.0.1:8000/docs
 
 
 ### Assign Games to User
+```json
 POST /ownerships/1
 {
     "game_ids":[
         1,2,5
     ]
 }
-
+```
 ### Return All Owners of a Single Game
+
+```json
 GET /common-users/5
 
 [
   "BruceWayne",
   "PeterParker"
 ]
+```
 
 ### Return Games Common Between two Users
+```json
 GET /common-games/1/3
 
 [
   "Helldivers",
   "Valheim"
 ]
-
+```
 
 ## Screenshot Example
 
