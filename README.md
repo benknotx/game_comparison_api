@@ -1,121 +1,151 @@
 # Game Library Comparison API
 
-## Overview
-A REST API built with FastAPI and SQLAlchemy that allows users to track game ownership and compare libraries.
-The system models a many-to-many relationship between users and games and includes endpoints for retrieving shared games and players.
+[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-This project demonstrates backend API design, relational database modeling, and implementing custom query logic using FastAPI.
+A REST API for managing game ownership and comparing user libraries.
 
-## Tech Stack
-- Python 3.11+
-- FastAPI
-- Uvicorn
-- SQLAlchemy
-- SQLite
+Supports user creation, game tracking, and identifying shared games between users.
 
-## Requirements
-Install dependencies from `requirements.txt`:
-
-```bash
-pip install -r requirements.txt
+## Quick Example
+Find common games between two users:
+```bash 
+Get /common-games/1/3
 ```
-
-## Run API
-
-```bash
-uvicorn comp_api:app --reload
-```
-
-## API Documentation
-
-Once running, access interactive docs at:
-http://127.0.0.1:8000/docs
-
-
-## Features
-- Create and manage users
-- Create and manage games
-- Assign games to users (many-to-many relationship)
-- Retrieve user game libraries
-- Find common games between users
-- Find users who own a specific game
-
-## API Endpoints
-| Method | Endpoint | Description |
-|--------|--------|------------|
-| GET | `/users/{id}` | Retrieve user by ID |
-| POST | `/users` | Create a new user |
-| DELETE | `/users/{user_id}` | Delete a user |
-| GET | `/games/{id}` | Retrieve game by ID |
-| POST | `/games` | Create a new game |
-| GET | `/ownerships/{user_id}` | Get games owned by user |
-| POST | `/ownerships/{user_id}` | Assign games to user |
-| DELETE | `/ownerships/{user_id}` | Remove games from user |
-| GET | `/common-games/{user_id1}/{user_id2}` | Get shared games |
-| GET | `/common-users/{game_id}` | Get users who own a game |
-
-
-## Example Payloads
-
-
-### Assign Games to User
 ```json
-POST /ownerships/1
-{
-    "game_ids":[
-        1,2,5
-    ]
-}
-```
-### Return All Owners of a Single Game
-
-```json
-GET /common-users/5
-
 [
-  "BruceWayne",
-  "PeterParker"
+  "Helldivers",
+  "Valhiem"
 ]
 ```
 
-### Return Games Common Between two Users
-```json
-GET /common-games/1/3
 
+
+## 🚀 Features
+
+- **User Management**: Create, retrieve, and delete users
+- **Game Management**: Add and query games in the database
+- **Ownership Tracking**: Assign and remove games from users via many-to-many relationships
+- **Library Comparison**: Find common games between users or users who own specific games
+- **Interactive Documentation**: Auto-generated API docs via FastAPI
+
+## 🛠 Tech Stack
+
+- **Backend**: FastAPI
+- **Database**: SQLAlchemy with SQLite
+- **Language**: Python 3.11+
+- **Server**: Uvicorn
+- **ORM**: SQLAlchemy
+
+## 📦 Installation
+
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/benknotx/game_comparison_api.git
+   cd game_comparison_api
+   ```
+
+2. **Install dependencies**:
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+## 🏃‍♂️ Usage
+
+1. **Start the server**:
+   ```bash
+   uvicorn comp_api:app --reload
+   ```
+
+2. **Access the API**:
+   - API Base URL: `http://127.0.0.1:8000`
+   - Interactive Docs: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
+
+## 📚 API Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/` | Welcome message |
+| GET | `/users/{user_id}` | Retrieve user by ID |
+| POST | `/users/` | Create a new user |
+| DELETE | `/users/{user_id}` | Delete a user |
+| GET | `/games/{game_id}` | Retrieve game by ID |
+| POST | `/games/` | Create a new game |
+| GET | `/ownerships/{user_id}` | Get games owned by user |
+| POST | `/ownerships/{user_id}` | Assign games to user |
+| DELETE | `/ownerships/{user_id}` | Remove games from user |
+| GET | `/common-games/{user_id1}/{user_id2}` | Get shared games between two users |
+| GET | `/common-users/{game_id}` | Get users who own a specific game |
+
+## 📖 Example API Usage
+
+### Create a User
+```bash
+curl -X POST "http://127.0.0.1:8000/users/" \
+     -H "Content-Type: application/json" \
+     -d '{"username": "BruceWayne"}'
+```
+Response:
+```json
+{
+  "id": 1,
+  "username": "BruceWayne"
+}
+```
+
+### Assign Games to a User
+```bash
+curl -X POST "http://127.0.0.1:8000/ownerships/1" \
+     -H "Content-Type: application/json" \
+     -d '{"game_ids": [1, 2, 5]}'
+```
+Response:
+```json
+[
+  {
+    "id": 1,
+    "game_name": "Space Engineers"
+  },
+  {
+    "id": 2,
+    "game_name": "Helldivers"
+  },
+  {
+    "id": 5,
+    "game_name": "Valheim"
+  }
+]
+```
+
+### Find Common Games Between Two Users
+```bash
+curl -X GET "http://127.0.0.1:8000/common-games/1/3"
+```
+Response:
+```json
 [
   "Helldivers",
   "Valheim"
 ]
 ```
 
-## Screenshot Example
+## 🤝 Contributing
 
-![Endpoints](images/endpoints.png)
+Contributions are welcome! Please follow these steps:
 
-![Schemas](images/schemas.png)
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
-All Endpoints and Schemas
-## Example API Usage
-![Create User](images/create_user.png)
+## 📄 License
 
-Creating user "BruceWayne"
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-![Create Game](images/create_game.png)
+## 📧 Contact
 
-Creating game "Space Engineers"
+- **Author**: Benjamin Williams
+- **Email**: Benknotx@gmail.com
+- **GitHub**: [Benknotx](https://github.com/Benknotx)
 
-![Create_ownership](images/create_ownership.png)
-
-Assigning ownership of games [1,2,5] to user 1
-
-![List Owned Games](images/list_ownership.png)
-
-Returns a list of games owned by user ID 3 [2,4,5]
-
-![Find Common Owners](images/common_users.png)
-
-Returns users who own game ID 5 [BruceWayne, PeterParker]
-
-![Find Common Game](images/common_game.png)
-
-Returns games that user ID 1 and 2 have in common
+Built as part of a backend portfolio project to demonstrate API design, relational data modeling, and query logic using FastAPI and SQLAlchemy.
